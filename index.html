@@ -9,9 +9,9 @@
 <meta property="og:title" content="Lost in the Maze | Team 6, MGT 120">
 <meta property="og:description" content="One patient's trip home through a system that works for everyone but him.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://gavinbarnett2323-cmd.github.io/health-care/assets/img/og.jpg">
-<meta property="og:url" content="https://gavinbarnett2323-cmd.github.io/health-care/">
-<link rel="canonical" href="https://gavinbarnett2323-cmd.github.io/health-care/">
+<meta property="og:image" content="https://gavinbarnett2323-cmd.github.io/Health-Care/assets/img/og.jpg">
+<meta property="og:url" content="https://gavinbarnett2323-cmd.github.io/Health-Care/">
+<link rel="canonical" href="https://gavinbarnett2323-cmd.github.io/Health-Care/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2304070F'/%3E%3Cpath d='M7 7v12h8M25 25V13h-7M15 13v6' fill='none' stroke='%232DD4BF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -110,7 +110,8 @@ h1 .l span.shine{background:linear-gradient(100deg,var(--teal) 0%,var(--teal2) 2
 .maze .dead .pulse{fill:none;stroke:var(--coral);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:dpulse 2.4s ease-out infinite}
 .maze .dead text{font:700 13px var(--sans);fill:var(--text);paint-order:stroke;stroke:#04070F;stroke-width:4px;opacity:0;transition:opacity .2s;pointer-events:none}
 .maze .dead:hover text,.maze .dead:focus text,.maze .dead.on text{opacity:1}
-.maze .dead{cursor:pointer;outline:none}
+.maze .dead{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.maze .dead circle.hit{fill:transparent;filter:none}
 @keyframes dpulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
 .maze .tag{font:800 12px var(--sans);letter-spacing:.14em}
 .maze__cap{margin:12px 2px 0;font-size:14px;color:var(--muted)}
@@ -325,6 +326,17 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);f
   .node__in span{font-size:11px;padding:6px 9px}
   .lines{flex-direction:column;align-items:flex-start}
   .cue{display:none}
+  .band{padding:64px 0}
+  .hero{padding-bottom:44px}
+  .node{transform:rotate(var(--r)) translateX(calc(50cqi - 42px)) rotate(calc(-1 * var(--r)))}
+  .node__in span{font-size:11.5px;padding:6px 9px;white-space:normal;width:max-content;max-width:10ch;text-align:center;line-height:1.2;border-radius:14px}
+  .hub small{font-size:11px}
+  .shot img{max-width:78vw}
+  .gal{margin-top:30px}
+  .foot{flex-direction:column;gap:4px}
+  .foot a{display:inline-block;padding:12px 0;font-weight:600;color:var(--teal)}
+  .maze .dead text{font-size:23px;stroke-width:7px}
+  .maze__cap{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -695,19 +707,33 @@ svg.append(trail);
 /* 9 dead ends off the lit path, one per office */
 const offices = ['Hospital', 'Family doctor', 'Pharmacy', 'Home health agency', 'Therapists', 'Equipment vendor', 'Health plan', 'County caregiver program', "His wife's phone notes"];
 const dead = [];
+const touch = matchMedia('(hover:none)').matches;
+if (touch) document.getElementById('mazecap').lastChild.textContent = ' Each red dot is an office with its own records, rules and approvals. Tap a dot to see which office it is.';
 for (let c = 0; c < W * H; c++) if (open[c].size === 1 && !onPath.has(c) && c !== start && c !== goal) dead.push(c);
 dead.sort((a, b) => (a % W) - (b % W) || Math.floor(a / W) - Math.floor(b / W));
 const pick = [];
 if (dead.length) for (let i = 0; i < 9; i++) { const c = dead[Math.floor((i + .5) * dead.length / 9) % dead.length]; if (!pick.includes(c)) pick.push(c); }
+/* the maze can carve fewer than 9 dead ends: fill up to 9 with quiet side corridors, far from the other dots */
+while (pick.length < 9) {
+  let best = -1, bestD = -1;
+  for (let c = 0; c < W * H; c++) {
+    if (onPath.has(c) || c === start || c === goal || pick.includes(c)) continue;
+    const dmin = Math.min(...pick.map((q) => Math.abs((q % W) - (c % W)) + Math.abs(Math.floor(q / W) - Math.floor(c / W))));
+    if (dmin > bestD) { bestD = dmin; best = c; }
+  }
+  if (best < 0) break;
+  pick.push(best);
+}
 pick.forEach((c, i) => {
   const g = mk('g', { class: 'dead', tabindex: '0', role: 'img', 'aria-label': offices[i] });
   g.append(mk('circle', { class: 'pulse', cx: cx(c), cy: cy(c), r: 7, style: `animation-delay:${(i * .27).toFixed(2)}s` }));
-  g.append(mk('circle', { cx: cx(c), cy: cy(c), r: 6.5 }));
+  g.append(mk('circle', { class: 'hit', cx: cx(c), cy: cy(c), r: 24 }));
+  g.append(mk('circle', { cx: cx(c), cy: cy(c), r: touch ? 9 : 6.5 }));
   const right = (c % W) < W / 2;
   const t = mk('text', { x: cx(c) + (right ? 14 : -14), y: cy(c) + 5, 'text-anchor': right ? 'start' : 'end' });
   t.textContent = offices[i];
   g.append(t);
-  g.addEventListener('click', () => g.classList.toggle('on'));
+  g.addEventListener('click', () => { const was = g.classList.contains('on'); if (touch) svg.querySelectorAll('.dead.on').forEach((o) => o.classList.remove('on')); g.classList.toggle('on', !was); });
   svg.append(g);
 });
 const tag = (x, y, txt, anchor) => { const t = mk('text', { class: 'tag', x, y, fill: '#2DD4BF', 'text-anchor': anchor }); t.textContent = txt; svg.append(t); };
