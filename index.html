@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lost in the Maze | Team 6, MGT 120</title>
+<meta name="description" content="Team 6's MGT 120 final presentation: one patient's trip home through a system that works for everyone but him.">
+<meta name="theme-color" content="#04070F">
+<meta property="og:title" content="Lost in the Maze | Team 6, MGT 120">
+<meta property="og:description" content="One patient's trip home through a system that works for everyone but him.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://gavinbarnett2323-cmd.github.io/health-care/assets/img/og.jpg">
+<meta property="og:url" content="https://gavinbarnett2323-cmd.github.io/health-care/">
+<link rel="canonical" href="https://gavinbarnett2323-cmd.github.io/health-care/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2304070F'/%3E%3Cpath d='M7 7v12h8M25 25V13h-7M15 13v6' fill='none' stroke='%232DD4BF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Lora";font-style:italic;font-weight:500;font-display:swap;src:url("assets/fonts/lora-latin-500-italic.woff2") format("woff2")}
+</style>
+<style>
+/* VOICE: warm, confident, a little cinematic, like the deck it introduces.
+   IDEA: a corn maze seen at night, the one lit path home.
+   PICTURE: a live maze that draws John's way home, offices as red dead ends.
+   COLOUR and TYPE: midnight ground, teal for the way through, coral for dead ends; Inter, Lora italic for quotes.
+   LAYOUT: one long night scroll, each band a stop on the way home. */
+:root{
+  color-scheme:dark;
+  --bg:#04070F;--bg2:#070C18;--card:#0B1222;--card2:#0F182C;--line:rgba(148,163,184,.14);--line2:rgba(148,163,184,.26);
+  --text:#F5F7FB;--body:#B8C4D6;--muted:#8B9AB2;
+  --teal:#2DD4BF;--teal2:#99F6E4;--coral:#FF7A6B;--amber:#FBBF24;--ai:#C084FC;--blue:#60A5FA;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--serif:"Lora",Georgia,serif;
+  --wrap:1180px;--gut:clamp(20px,5vw,44px);--ease:cubic-bezier(.16,1,.3,1)
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+.wrap{width:min(var(--wrap),100% - 2*var(--gut));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--teal);color:#04070F;padding:10px 14px;border-radius:10px;font-weight:700;z-index:99}
+.skip:focus{left:12px}
+
+/* the night sky behind everything */
+.sky{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.sky i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(90px);opacity:.33}
+.sky i:nth-child(1){background:#0E7C72;left:-18vmax;top:-22vmax;animation:drift1 26s ease-in-out infinite alternate}
+.sky i:nth-child(2){background:#3B2C8F;right:-22vmax;top:18vh;animation:drift2 32s ease-in-out infinite alternate;opacity:.26}
+.sky i:nth-child(3){background:#0B4C74;left:20vw;bottom:-30vmax;animation:drift1 38s ease-in-out infinite alternate-reverse;opacity:.22}
+@keyframes drift1{to{transform:translate(9vmax,7vmax) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-10vmax,-6vmax) scale(.9)}}
+.grain{position:fixed;inset:-50%;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* top bar */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--teal),var(--blue),var(--ai));z-index:60}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(4,7,15,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav__in{display:flex;align-items:center;gap:18px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.brand svg{width:28px;height:28px}
+.nav__links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav__links::-webkit-scrollbar{display:none}
+.nav__links a{flex:none;text-decoration:none;color:var(--body);font-size:14px;font-weight:500;padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
+.nav__links a:hover{color:var(--text);background:rgba(148,163,184,.1)}
+.nav__cta{flex:none;text-decoration:none;font-size:14px;font-weight:700;color:#04070F;background:var(--teal);padding:9px 16px;border-radius:999px;box-shadow:0 0 0 0 rgba(45,212,191,.5);animation:ping 2.8s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(45,212,191,.45)}70%,100%{box-shadow:0 0 0 14px rgba(45,212,191,0)}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:110px 0 70px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,70%) var(--my,40%),rgba(45,212,191,.11),transparent 65%);pointer-events:none}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.eyebrow::before{content:"";width:26px;height:2px;border-radius:2px;background:currentColor}
+h1{margin:0;font-weight:850;font-size:clamp(54px,7.3vw,112px);line-height:.94;letter-spacing:-.045em}
+h1 .l span{white-space:nowrap}
+h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .l span{display:inline-block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
+h1 .l:nth-child(2) span{animation-delay:.14s}
+@keyframes rise{to{transform:none}}
+h1 .l span.shine{background:linear-gradient(100deg,var(--teal) 0%,var(--teal2) 22%,var(--teal) 42%,#22B5A5 60%,var(--teal) 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.1s .14s var(--ease) forwards,shine 7s 1.4s linear infinite}
+@keyframes shine{to{background-position:-260% 0}}
+.lead{margin:26px 0 0;font-size:clamp(19px,1.9vw,23px);line-height:1.45;color:var(--body);max-width:30ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+.meta li{font-size:14px;font-weight:600;color:var(--text);padding:7px 13px;border:1px solid var(--line2);border-radius:999px;background:rgba(11,18,34,.6)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s,background .25s}
+.btn svg{width:18px;height:18px}
+.btn--solid{background:var(--teal);color:#04070F;box-shadow:0 10px 40px -10px rgba(45,212,191,.6)}
+.btn--solid:hover{transform:translateY(-2px);box-shadow:0 16px 50px -10px rgba(45,212,191,.75)}
+.btn--ghost{border:1px solid var(--line2);background:rgba(11,18,34,.55);color:var(--text)}
+.btn--ghost:hover{transform:translateY(-2px);border-color:var(--teal)}
+.fade{opacity:0;transform:translateY(18px);animation:fadeup 1s var(--ease) forwards}
+@keyframes fadeup{to{opacity:1;transform:none}}
+
+/* the live maze */
+.maze{position:relative;border-radius:28px;padding:22px;background:linear-gradient(160deg,rgba(15,24,44,.9),rgba(7,12,24,.92));border:1px solid var(--line2);box-shadow:0 40px 120px -40px rgba(0,0,0,.8),0 0 0 1px rgba(45,212,191,.05) inset;transform-style:preserve-3d;transition:transform .5s var(--ease);will-change:transform}
+.maze::after{content:"";position:absolute;inset:-1px;border-radius:28px;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,rgba(45,212,191,.7) 82%,transparent 94%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:orbitb 6s linear infinite;pointer-events:none}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes orbitb{to{--a:360deg}}
+.maze__top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font-size:13px;font-weight:600;color:var(--muted)}
+.maze__top b{color:var(--text)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#2A3550}.dots i:first-child{background:var(--coral)}.dots i:nth-child(2){background:var(--amber)}.dots i:last-child{background:var(--teal)}
+.maze svg{width:100%;height:auto;display:block;overflow:visible}
+.maze .wall{stroke:rgba(148,163,184,.34);stroke-width:2.6;stroke-linecap:round}
+.maze .trail{fill:none;stroke:var(--teal);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(45,212,191,.85))}
+.maze .john{fill:#fff;filter:drop-shadow(0 0 8px rgba(45,212,191,1))}
+.maze .dead circle{fill:var(--coral);filter:drop-shadow(0 0 6px rgba(255,122,107,.8))}
+.maze .dead .pulse{fill:none;stroke:var(--coral);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:dpulse 2.4s ease-out infinite}
+.maze .dead text{font:700 13px var(--sans);fill:var(--text);paint-order:stroke;stroke:#04070F;stroke-width:4px;opacity:0;transition:opacity .2s;pointer-events:none}
+.maze .dead:hover text,.maze .dead:focus text,.maze .dead.on text{opacity:1}
+.maze .dead{cursor:pointer;outline:none}
+@keyframes dpulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+.maze .tag{font:800 12px var(--sans);letter-spacing:.14em}
+.maze__cap{margin:12px 2px 0;font-size:14px;color:var(--muted)}
+.maze__cap b{color:var(--coral)}
+
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.cue i{width:22px;height:34px;border:2px solid var(--line2);border-radius:12px;position:relative}
+.cue i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--teal);animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-3px)}40%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
+
+/* ticker of the 9 offices */
+.ticker{border-block:1px solid var(--line);background:rgba(7,12,24,.6);overflow:hidden;padding:16px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker__row{display:flex;gap:44px;padding-right:44px;width:max-content;animation:tick 38s linear infinite}
+.ticker__row span{display:inline-flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:var(--body);white-space:nowrap}
+.ticker__row span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 10px var(--coral)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* sections */
+.band{padding:clamp(80px,11vw,150px) 0;position:relative}
+.band--alt{background:linear-gradient(180deg,rgba(7,12,24,0),rgba(7,12,24,.78) 12%,rgba(7,12,24,.78) 88%,rgba(7,12,24,0))}
+h2{margin:0;font-weight:820;font-size:clamp(36px,5.2vw,64px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+.sub{margin:18px 0 0;font-size:clamp(17px,1.6vw,20px);color:var(--body);max-width:56ch}
+.rv{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none;filter:none}
+
+/* welcome */
+.welcome{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,90px);align-items:start}
+.prose p{margin:0 0 18px;font-size:clamp(18px,1.6vw,20px);line-height:1.7;color:var(--body)}
+.prose strong{color:var(--text)}
+.guess{display:flex;gap:16px;align-items:center;margin:26px 0 0;padding:18px 20px;border-radius:18px;border:1px solid rgba(251,191,36,.45);background:rgba(37,29,8,.55)}
+.guess__icon{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(251,191,36,.14);color:var(--amber)}
+.guess__icon svg{width:24px;height:24px}
+.guess b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.guess p{margin:2px 0 0;font-size:16px;color:var(--text);font-weight:600}
+.persona{margin:18px 0 0;font-size:15px;color:var(--muted)}
+
+/* numbers */
+.grp{display:flex;align-items:center;gap:14px;margin:54px 0 18px;font-size:14px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.grp b{color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.stat{position:relative;padding:26px 24px 24px;border-radius:24px;background:linear-gradient(170deg,rgba(15,24,44,.9),rgba(9,14,27,.9));border:1px solid var(--line);overflow:hidden;transition:opacity 1s var(--ease),filter 1s var(--ease),transform .7s var(--ease),border-color .4s;transition-delay:var(--d,0s)}
+.stat:hover{transform:translateY(-4px);border-color:rgba(45,212,191,.45)}
+.spot{--gx:50%;--gy:50%}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--gx) var(--gy),rgba(153,246,228,.12),transparent 65%)}
+.spot:hover::after{opacity:1}
+.stat::before{content:"";position:absolute;inset:auto -40% -60% auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(45,212,191,.16),transparent);transition:transform .6s var(--ease)}
+.stat:hover::before{transform:scale(1.3)}
+.stat b{display:flex;align-items:baseline;gap:4px;font-size:clamp(46px,5.2vw,74px);font-weight:850;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.stat b small{font-size:.38em;letter-spacing:-.01em;color:var(--teal)}
+.stat>span{display:block;margin-top:12px;font-size:16px;line-height:1.5;color:var(--body)}
+.stat .src{display:block;margin-top:10px;font-style:normal;font-size:13px;line-height:1.4;color:var(--muted)}
+.stat--coral b,.stat--zero b,.stat--coral b small{color:var(--coral)}
+.stat--zero{border-color:rgba(255,122,107,.4);background:linear-gradient(170deg,rgba(48,18,22,.75),rgba(14,10,18,.9))}
+.stat--zero::before{background:radial-gradient(closest-side,rgba(255,122,107,.2),transparent)}
+.stat--hot b{color:var(--teal)}
+
+/* voices */
+.roles{margin:40px calc(-1 * var(--gut)) 0;display:grid;gap:12px;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);overflow:hidden}
+.roles__row{display:flex;gap:12px;padding-right:12px;width:max-content;animation:tick 70s linear infinite}
+.roles__row--b{animation-direction:reverse;animation-duration:84s}
+.roles:hover .roles__row{animation-play-state:paused}
+.roles span{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font-size:15px;font-weight:600;color:var(--text);padding:10px 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(11,18,34,.8)}
+.roles span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal)}
+.roles__row--b span::before{background:var(--blue);box-shadow:0 0 8px var(--blue)}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:44px 0 0;padding:0;list-style:none}
+.quotes li{display:flex}
+.quotes .quote{flex:1}
+.quote{position:relative;margin:0;padding:30px 26px 24px;border-radius:24px;background:linear-gradient(170deg,rgba(15,24,44,.92),rgba(9,14,27,.92));border:1px solid var(--line);overflow:hidden}
+.quote::before{content:"\201C";position:absolute;right:18px;top:-14px;font:italic 500 120px/1 var(--serif);color:rgba(45,212,191,.16)}
+.quote blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.9vw,23px);line-height:1.45;color:var(--text)}
+.quote mark{background:linear-gradient(transparent 62%,rgba(255,122,107,.38) 62%) no-repeat 0 0/0% 100%;color:inherit;transition:background-size 1.3s .45s var(--ease)}
+.quote.in mark{background-size:100% 100%}
+.quote figcaption{margin-top:16px;font-size:14px;font-weight:600;color:var(--muted)}
+
+/* the trip */
+.trip{position:relative;margin:56px 0 0;padding:0;list-style:none}
+.trip__line{position:absolute;left:27px;top:8px;bottom:8px;width:2px;background:var(--line2);border-radius:2px}
+.trip__fill{position:absolute;inset:0 0 auto 0;height:0;background:linear-gradient(var(--teal),var(--blue));border-radius:2px;box-shadow:0 0 14px rgba(45,212,191,.7)}
+.stop{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:22px;padding:0 0 34px}
+.stop__n{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;background:var(--bg2);border:2px solid var(--line2);color:var(--muted);transition:all .5s var(--ease)}
+.stop.lit .stop__n{border-color:var(--teal);color:#04070F;background:var(--teal);box-shadow:0 0 0 6px rgba(45,212,191,.14),0 0 24px rgba(45,212,191,.55)}
+.stop__card{position:relative;padding:22px 24px;border-radius:20px;background:rgba(11,18,34,.75);border:1px solid var(--line);transition:border-color .5s,transform .5s var(--ease)}
+.stop.lit .stop__card{border-color:rgba(45,212,191,.35)}
+.stop__when{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.stop__when span{white-space:nowrap}
+.stop__card h3{margin:6px 0 6px;font-size:clamp(21px,2.2vw,26px);letter-spacing:-.02em}
+.stop__card p{margin:0;color:var(--body);font-size:17px}
+.chip{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;font-weight:700;color:var(--amber);background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);padding:6px 12px;border-radius:999px}
+
+/* the model */
+.model{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,80px);align-items:center;margin-top:20px}
+.orbit{position:relative;width:min(100%,540px);aspect-ratio:1;margin-inline:auto;container-type:inline-size}
+.orbit__glow{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(45,212,191,.35),transparent);filter:blur(10px);animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.75}}
+.ring{position:absolute;inset:0;animation:spin 70s linear infinite}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.spoke{stroke:rgba(148,163,184,.18);stroke-width:1.5}
+.flow-in{stroke:var(--teal);stroke-width:2.5;stroke-dasharray:4 22;animation:flowin 1.6s linear infinite}
+.flow-out{stroke:var(--blue);stroke-width:2.5;stroke-dasharray:4 22;stroke-dashoffset:13;animation:flowout 1.6s linear infinite;opacity:.85}
+@keyframes flowin{to{stroke-dashoffset:-26}}
+@keyframes flowout{to{stroke-dashoffset:39}}
+.node{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--r)) translateX(min(41.1cqi,calc(50cqi - 52px))) rotate(calc(-1 * var(--r)))}
+.node__in{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;animation:spin 70s linear infinite reverse}
+.node__in span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:block;white-space:nowrap;font-size:13px;font-weight:700;color:var(--text);padding:8px 12px;border-radius:999px;background:rgba(11,18,34,.92);border:1px solid var(--line2);box-shadow:0 8px 24px -10px rgba(0,0,0,.8)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hub{position:absolute;left:50%;top:50%;width:41%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 35% 30%,#123A3A,#0A1A24 70%);border:2px solid var(--teal);box-shadow:0 0 0 10px rgba(45,212,191,.08),0 0 60px rgba(45,212,191,.35)}
+.hub b{display:block;font-size:clamp(13px,3.9cqi,21px);font-weight:850;letter-spacing:.06em;text-transform:uppercase;line-height:1.15}
+.hub small{display:block;max-width:13ch;margin:6px auto 0;font-size:clamp(10px,2.3cqi,12.5px);line-height:1.3;color:var(--teal);font-weight:600}
+.airing{position:absolute;left:50%;top:50%;width:56%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed rgba(192,132,252,.7);animation:spinc 24s linear infinite}
+@keyframes spinc{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.aitag{display:inline-flex;align-items:center;gap:5px;margin-bottom:clamp(5px,1.6cqi,10px);font-size:clamp(8px,2cqi,11px);font-weight:800;letter-spacing:.12em;color:var(--ai);background:#140E24;border:1.5px solid var(--ai);padding:.45em .9em;border-radius:999px;white-space:nowrap;box-shadow:0 0 18px rgba(192,132,252,.35)}
+.aitag svg{width:1.25em;height:1.25em}
+.points{display:grid;gap:14px;margin:30px 0 0;padding:0;list-style:none}
+.points li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px;border-radius:18px;background:rgba(11,18,34,.7);border:1px solid var(--line)}
+.points i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(45,212,191,.12);color:var(--teal);font-style:normal}
+.points i svg{width:22px;height:22px}
+.points .ai i{background:rgba(192,132,252,.14);color:var(--ai)}
+.points b{display:block;color:var(--text);font-size:17px}
+.points span{color:var(--body);font-size:16px}
+.points .ai b{color:var(--ai)}
+.lines{display:flex;align-items:center;gap:18px;margin-top:22px;padding:20px 22px;border-radius:20px;border:1px solid rgba(45,212,191,.35);background:rgba(10,38,40,.45)}
+.lines__n{flex:none;display:flex;align-items:center;gap:10px;font-size:clamp(34px,4vw,48px);font-weight:850;letter-spacing:-.04em}
+.lines__n s{text-decoration:none;color:var(--coral)}
+.lines__n svg{width:26px;height:26px;color:var(--muted)}
+.lines__n em{font-style:normal;color:var(--teal)}
+.lines p{margin:0;color:var(--body);font-size:16px}
+
+/* prototype */
+.proto{position:relative;border-radius:32px;padding:2px;background:conic-gradient(from var(--a2,0deg),rgba(45,212,191,.9),rgba(96,165,250,.7),rgba(192,132,252,.8),rgba(45,212,191,.9));animation:orbit2 8s linear infinite}
+@property --a2{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes orbit2{to{--a2:360deg}}
+.proto__in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;border-radius:30px;padding:clamp(28px,5vw,60px);background:radial-gradient(800px 400px at 85% 0%,rgba(45,212,191,.12),transparent),#070D1A}
+.proto h2{font-size:clamp(44px,6.4vw,84px)}
+.proto .proto__lead{margin:16px 0 0;color:var(--body);font-size:18px;max-width:48ch}
+.proto small{display:block;margin-top:14px;color:var(--muted);font-size:14px}
+.win{border-radius:18px;border:1px solid var(--line2);background:#0A1222;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.9);transform:perspective(900px) rotateY(-8deg) rotateX(4deg);transition:transform .6s var(--ease)}
+.proto:hover .win{transform:perspective(900px) rotateY(0) rotateX(0)}
+.win__bar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.win__bar .dots{margin-right:6px}
+.win__body{padding:18px;display:grid;gap:12px}
+.win__search{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);font-size:14px;color:var(--muted)}
+.win__search svg{width:16px;height:16px;flex:none}
+.caret{display:inline-block;width:2px;height:16px;background:var(--teal);vertical-align:middle;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.win__row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(148,163,184,.06)}
+.win__row i{flex:none;width:30px;height:30px;border-radius:9px;background:rgba(45,212,191,.16)}
+.win__row:nth-child(4) i{background:rgba(192,132,252,.18)}
+.win__row b{display:block;height:9px;width:58%;border-radius:6px;background:rgba(148,163,184,.3)}
+.win__row em{display:block;height:7px;width:36%;margin-top:7px;border-radius:6px;background:rgba(148,163,184,.16)}
+.shimmer b,.shimmer em{background:linear-gradient(90deg,rgba(148,163,184,.18),rgba(148,163,184,.42),rgba(148,163,184,.18));background-size:200% 100%;animation:shim 2.2s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+
+/* gallery */
+.gal{position:relative;margin-top:44px}
+.gal__track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 4px 18px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.shot{flex:none;scroll-snap-align:start;position:relative;height:clamp(300px,42vw,470px);border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#0A1020;cursor:zoom-in;padding:0;color:inherit;font:inherit;text-align:left}
+.shot img{height:100%;width:auto;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s}
+.shot:hover img,.shot:focus-visible img{transform:scale(1.06);filter:saturate(1.15)}
+.shot span{position:absolute;left:14px;bottom:14px;right:14px;font-size:14px;font-weight:700;padding:8px 12px;border-radius:12px;background:rgba(4,7,15,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);width:fit-content;max-width:calc(100% - 28px)}
+.gal__nav{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+.gal__nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:rgba(11,18,34,.8);color:var(--text);cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .2s}
+.gal__nav button:hover{border-color:var(--teal);transform:translateY(-2px)}
+.gal__nav svg{width:20px;height:20px}
+
+/* team */
+.group{margin-top:44px;border-radius:28px;overflow:hidden;border:1px solid var(--line2);clip-path:inset(10% 8% 10% 8% round 28px);transition:clip-path 1.4s var(--ease);box-shadow:0 40px 110px -40px rgba(0,0,0,.9)}
+.group.in{clip-path:inset(0 0 0 0 round 28px)}
+.group img{width:100%;transform:scale(1.08);transition:transform 2s var(--ease)}
+.group.in img{transform:none}
+.group__cap{margin:14px 0 0;color:var(--muted);font-size:15px}
+.group__cap b{color:var(--text)}
+.names{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:30px 0 0;padding:0;list-style:none}
+.names li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:rgba(11,18,34,.7);font-weight:650;font-size:16px}
+.names i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800;color:#04070F;background:linear-gradient(135deg,var(--teal),var(--blue))}
+.names li:nth-child(even) i{background:linear-gradient(135deg,var(--blue),var(--ai))}
+.thanks{margin:30px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.2vw,26px);line-height:1.45;color:var(--text);max-width:52ch}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.foot a{text-decoration:none;color:var(--body)}
+.foot a:hover{color:var(--teal)}
+
+/* photo viewer */
+.lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);max-height:92vh;color:var(--text)}
+.lb::backdrop{background:rgba(2,4,9,.88);backdrop-filter:blur(6px)}
+.lb img{max-height:80vh;width:auto;margin:auto;border-radius:16px}
+.lb p{text-align:center;margin:12px 0 0;font-weight:600}
+.lb__bar{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.lb__bar button{min-width:48px;height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:#0B1222;color:var(--text);font:600 15px var(--sans);cursor:pointer}
+.lb__bar button:hover{border-color:var(--teal)}
+
+@media (max-width:960px){
+  .hero__grid,.welcome,.model,.proto__in{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quotes{grid-template-columns:minmax(0,1fr)}
+  .names{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .win{transform:none}
+}
+@media (max-width:760px){.nav__links{display:none}.nav__in{justify-content:space-between}}
+@media (max-width:600px){
+  .hero{padding-top:96px}
+  .eyebrow{font-size:12px;letter-spacing:.08em}
+  .stats{gap:12px}
+  .stat{padding:20px 16px 18px}
+  .stat b{font-size:44px}
+  .stat>span{font-size:14.5px}
+  .stop{grid-template-columns:44px minmax(0,1fr);gap:14px}
+  .stop__n{width:44px;height:44px;font-size:17px}
+  .trip__line{left:21px}
+  .stop__card{padding:18px}
+  .node__in span{font-size:11px;padding:6px 9px}
+  .lines{flex-direction:column;align-items:flex-start}
+  .cue{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  h1 .l span,.shine,.fade{transform:none;opacity:1}
+  .rv{opacity:1;transform:none;filter:none}
+  .group{clip-path:none}.group img{transform:none}
+  .quote mark{background-size:100% 100%}
+  .roles{overflow-x:auto}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#welcome">Skip to the welcome</a>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap nav__in">
+    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0B1222" stroke="#2DD4BF" stroke-opacity=".5"/><path d="M7 7v12h8M25 25V13h-7M15 13v6" fill="none" stroke="#2DD4BF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Lost in the Maze</a>
+    <div class="nav__links">
+      <a href="#numbers">Numbers</a><a href="#voices">Voices</a><a href="#trip">The trip</a><a href="#model">The model</a><a href="#behind">Behind the scenes</a><a href="#team">Team</a>
+    </div>
+    <a class="nav__cta" href="https://homehealth-three.vercel.app/" target="_blank" rel="noopener">Try CareBridge</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow fade" style="animation-delay:.05s">MGT 120 Final Presentation · Team 6</p>
+      <h1><span class="l"><span>Lost in</span></span><span class="l"><span class="shine">the Maze.</span></span></h1>
+      <p class="lead fade" style="animation-delay:.35s">One patient's trip home through a system that works for everyone but him.</p>
+      <ul class="meta fade" style="animation-delay:.5s" aria-label="When and where"><li>Monday, December 7</li><li>TLC 1214</li><li>UC Davis</li></ul>
+      <div class="btns fade" style="animation-delay:.62s">
+        <a class="btn btn--solid" href="#welcome">Start here <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+        <a class="btn btn--ghost" href="https://homehealth-three.vercel.app/" target="_blank" rel="noopener">Try CareBridge <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+    <figure class="maze fade" style="animation-delay:.25s;margin:0" aria-labelledby="mazecap">
+      <div class="maze__top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span><b>John, 78</b> · going home after a stroke</span></div>
+      <svg id="maze" role="img" aria-label="A maze with one lit path from the hospital to home, and 9 red dead ends, one for each office John has to deal with"></svg>
+      <figcaption class="maze__cap" id="mazecap"><b>9 dead ends, 9 offices.</b> Each red dot is an office with its own records, rules and approvals. Point at one or tap it to see which.</figcaption>
+    </figure>
+  </div>
+  <a class="cue" href="#welcome" aria-label="Scroll to the welcome"><i></i>Scroll</a>
+</header>
+
+<div class="ticker" aria-label="The 9 offices that hold a piece of John's care">
+  <div class="ticker__row">
+    <span>Hospital</span><span>Family doctor</span><span>Pharmacy</span><span>Home health agency</span><span>Therapists</span><span>Equipment vendor</span><span>Health plan</span><span>County caregiver program</span><span>His wife's phone notes</span>
+    <span aria-hidden="true">Hospital</span><span aria-hidden="true">Family doctor</span><span aria-hidden="true">Pharmacy</span><span aria-hidden="true">Home health agency</span><span aria-hidden="true">Therapists</span><span aria-hidden="true">Equipment vendor</span><span aria-hidden="true">Health plan</span><span aria-hidden="true">County caregiver program</span><span aria-hidden="true">His wife's phone notes</span>
+  </div>
+</div>
+
+<main>
+  <section class="band" id="welcome">
+    <div class="wrap welcome">
+      <div>
+        <p class="eyebrow rv">Welcome</p>
+        <h2 class="rv" style="--d:.08s">Thank you for being here.</h2>
+      </div>
+      <div class="prose">
+        <p class="rv">Over the next 20 minutes we will follow <strong>John Smith, 78,</strong> as he goes home from the hospital after a stroke. His care passes through 9 organizations, and none of them is in charge of all of it.</p>
+        <p class="rv" style="--d:.08s">At each of his 6 stops we show where the system loses him and a fix that works inside today's rules. Then we show a new model where one person is in charge of the patient, from the hospital bed to the last home visit.</p>
+        <div class="guess rv" style="--d:.16s">
+          <div class="guess__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
+          <div><b>Two quick guesses</b><p>We will ask you to guess twice along the way, so no peeking ahead.</p></div>
+        </div>
+        <p class="persona rv" style="--d:.2s">John is a persona built from our interviews.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--alt" id="numbers">
+    <div class="wrap">
+      <p class="eyebrow rv">By the numbers</p>
+      <h2 class="rv" style="--d:.06s">What went into these 20 minutes.</h2>
+      <h3 class="grp rv"><b>The work</b></h3>
+      <ul class="stats">
+        <li class="stat stat--hot spot rv"><b data-count="28">0</b><span>people interviewed: nurses, therapists, a pharmacist, county and health plan staff, a patient and family caregivers</span></li>
+        <li class="stat spot rv" style="--d:.06s"><b><span class="n" data-count="60">0</span><small>+</small></b><span>cold emails we sent to find the right people</span></li>
+        <li class="stat spot rv" style="--d:.12s"><b data-count="164">0</b><span>slides of framework analysis behind this story</span></li>
+        <li class="stat spot rv" style="--d:.18s"><b data-count="66">0</b><span>pain points logged in our research inventory</span></li>
+      </ul>
+      <h3 class="grp rv"><b>What we found</b></h3>
+      <ul class="stats">
+        <li class="stat spot rv"><b data-count="9">0</b><span>organizations each hold a piece of one patient's care</span></li>
+        <li class="stat stat--coral spot rv" style="--d:.06s"><b><span class="n" data-count="54">0</span><small>%</small></b><span>of Medicare patients referred to home health get it within 14 days</span><em class="src">JAMA Network Open, 2020</em></li>
+        <li class="stat spot rv" style="--d:.12s"><b><span class="n" data-count="4">0</span><small>hrs</small></b><span>a day a nurse can spend chasing information another office already has</span><em class="src">From our interview with a hospice nurse</em></li>
+        <li class="stat stat--zero spot rv" style="--d:.18s"><b data-count="0">0</b><span>of those organizations is in charge of the whole trip home</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="voices">
+    <div class="wrap">
+      <p class="eyebrow rv">Who we talked to</p>
+      <h2 class="rv" style="--d:.06s">The people who see the trip home up close.</h2>
+      <p class="sub rv" style="--d:.12s">Hospital, home health, hospice, pharmacy, county, health plan and data network staff, plus a patient and the families who fill the gaps.</p>
+    </div>
+    <div class="wrap">
+      <div class="roles rv" style="--d:.16s" aria-label="Roles of the people we interviewed">
+        <div class="roles__row">
+          <span>Director of care management, UC Davis Health</span><span>Pharmacist, UC Davis Health</span><span>Home health nurse case manager</span><span>Hospice director of patient care</span><span>Hospice nurse</span><span>Quality improvement nurse specialist, UC Davis Home Care</span><span>Supervisor of therapies, UC Davis Home Care</span><span>Hospital case management manager, UC Davis Health</span><span>Chief health information officer, UC Davis Health</span><span>Geriatric clinical nurse specialist</span><span>Professor, Betty Irene Moore School of Nursing</span>
+          <span aria-hidden="true">Director of care management, UC Davis Health</span><span aria-hidden="true">Pharmacist, UC Davis Health</span><span aria-hidden="true">Home health nurse case manager</span><span aria-hidden="true">Hospice director of patient care</span><span aria-hidden="true">Hospice nurse</span><span aria-hidden="true">Quality improvement nurse specialist, UC Davis Home Care</span><span aria-hidden="true">Supervisor of therapies, UC Davis Home Care</span><span aria-hidden="true">Hospital case management manager, UC Davis Health</span><span aria-hidden="true">Chief health information officer, UC Davis Health</span><span aria-hidden="true">Geriatric clinical nurse specialist</span><span aria-hidden="true">Professor, Betty Irene Moore School of Nursing</span>
+        </div>
+        <div class="roles__row roles__row--b">
+          <span>County caregiver program specialist, Sacramento County</span><span>Caregiver resource center director</span><span>Health plan Medi-Cal regional lead</span><span>Data sharing network director</span><span>Manifest MedEx</span><span>Epic records analyst</span><span>Patient relations supervisor</span><span>UC Davis Medical Group</span><span>Home health patient</span><span>Family caregivers</span><span>A wife and only caregiver</span>
+          <span aria-hidden="true">County caregiver program specialist, Sacramento County</span><span aria-hidden="true">Caregiver resource center director</span><span aria-hidden="true">Health plan Medi-Cal regional lead</span><span aria-hidden="true">Data sharing network director</span><span aria-hidden="true">Manifest MedEx</span><span aria-hidden="true">Epic records analyst</span><span aria-hidden="true">Patient relations supervisor</span><span aria-hidden="true">UC Davis Medical Group</span><span aria-hidden="true">Home health patient</span><span aria-hidden="true">Family caregivers</span><span aria-hidden="true">A wife and only caregiver</span>
+        </div>
+      </div>
+      <ul class="quotes">
+        <li><figure class="quote rv"><blockquote>&ldquo;Nothing really, things are <mark>still faxed from office to office</mark>.&rdquo;</blockquote><figcaption>Home health nurse case manager, on what helps offices share records</figcaption></figure></li>
+        <li><figure class="quote rv" style="--d:.08s"><blockquote>&ldquo;Clinic says referral sent. <mark>Vendor says referral never received.</mark>&rdquo;</blockquote><figcaption>Patient relations supervisor</figcaption></figure></li>
+        <li><figure class="quote rv" style="--d:.16s"><blockquote>&ldquo;I keep <mark>notes on my phone</mark> so I can document them.&rdquo;</blockquote><figcaption>A wife and only caregiver, from a caregiver support group</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="trip">
+    <div class="wrap">
+      <p class="eyebrow rv">John's trip</p>
+      <h2 class="rv" style="--d:.06s">Six stops on the way home.</h2>
+      <p class="sub rv" style="--d:.12s">At every stop, each office does its own job well. Nobody is looking at the whole trip.</p>
+      <ol class="trip" id="tripList">
+        <li class="trip__line" aria-hidden="true"><span class="trip__fill"></span></li>
+        <li class="stop rv"><span class="stop__n">1</span><div class="stop__card spot"><span class="stop__when"><span>Discharge day</span> · <span>Day 0</span></span><h3>Medically ready to leave</h3><p>John is ready to go home. His home is not ready for him.</p></div></li>
+        <li class="stop rv"><span class="stop__n">2</span><div class="stop__card spot"><span class="stop__when"><span>The referral</span> · <span>Day 0 to 2</span></span><h3>Sent by fax</h3><p>His referral leaves by fax, arrives missing pieces, and is retyped by hand.</p></div></li>
+        <li class="stop rv"><span class="stop__n">3</span><div class="stop__card spot"><span class="stop__when"><span>The med list</span> · <span>Day 2</span></span><h3>A list at the kitchen table</h3><p>A nurse sits down with the medicine list the hospital sent.</p><span class="chip">Guess 1 happens here</span></div></li>
+        <li class="stop rv"><span class="stop__n">4</span><div class="stop__card spot"><span class="stop__when"><span>The wheelchair</span> · <span>Week 1</span></span><h3>An order across 4 offices</h3><p>His therapist says the walker is not enough. The wheelchair order has to cross 4 offices.</p><span class="chip">Guess 2 happens here</span></div></li>
+        <li class="stop rv"><span class="stop__n">5</span><div class="stop__card spot"><span class="stop__when"><span>A change at home</span> · <span>Week 6</span></span><h3>No way in</h3><p>His wife sees the change first, has no way in, and never hears back.</p></div></li>
+        <li class="stop rv"><span class="stop__n">6</span><div class="stop__card spot"><span class="stop__when"><span>The plan</span> · <span>Week 9</span></span><h3>The plan stays the same</h3><p>John's needs change. His plan does not.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band--alt" id="model">
+    <div class="wrap">
+      <p class="eyebrow rv">Our new model</p>
+      <h2 class="rv" style="--d:.06s">One person in charge of the patient.</h2>
+      <div class="model">
+        <div class="orbit rv" style="--d:.1s" aria-label="The Care Concierge in the middle of the offices, with records moving both ways" role="img">
+          <div class="orbit__glow"></div>
+          <div class="ring">
+            <svg viewBox="-270 -270 540 540" aria-hidden="true" id="spokes"></svg>
+            <div class="node" style="--r:0deg"><div class="node__in"><span>Hospital</span></div></div>
+            <div class="node" style="--r:45deg"><div class="node__in"><span>Family doctor</span></div></div>
+            <div class="node" style="--r:90deg"><div class="node__in"><span>Pharmacy</span></div></div>
+            <div class="node" style="--r:135deg"><div class="node__in"><span>Home health agency</span></div></div>
+            <div class="node" style="--r:180deg"><div class="node__in"><span>Therapists</span></div></div>
+            <div class="node" style="--r:225deg"><div class="node__in"><span>Equipment vendor</span></div></div>
+            <div class="node" style="--r:270deg"><div class="node__in"><span>Health plan</span></div></div>
+            <div class="node" style="--r:315deg"><div class="node__in"><span>County program</span></div></div>
+          </div>
+          <div class="airing" aria-hidden="true"></div>
+          <div class="hub"><div><span class="aitag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>AI CO-PILOT</span><b>Care<br>Concierge</b><small>owns John's whole trip</small></div></div>
+        </div>
+        <div>
+          <p class="sub rv" style="margin-top:0">A Care Concierge sits between John and the offices, with an AI co-pilot that keeps every step organized.</p>
+          <ul class="points">
+            <li class="rv" style="--d:.06s"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><div><b>One owner, start to finish</b><span>From the hospital bed to the last home visit, paid for how John does.</span></div></li>
+            <li class="rv" style="--d:.12s"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></i><div><b>Send it once, locked</b><span>Records go on a shared ledger, and every office's own system updates itself, both ways.</span></div></li>
+            <li class="ai rv" style="--d:.18s"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></i><div><b>AI keeps it organized</b><span>It files every record, sorts the concierge's day and flags a step before it runs late. A nurse stays in charge of every AI flag about care.</span></div></li>
+          </ul>
+          <div class="lines rv" style="--d:.24s">
+            <div class="lines__n"><s>36</s><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><em>9</em></div>
+            <p>Linking 9 offices to each other takes up to 36 phone and fax lines. One owner in the middle needs 9.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="prototype">
+    <div class="wrap">
+      <div class="proto rv">
+        <div class="proto__in">
+          <div>
+            <p class="eyebrow">Our prototype</p>
+            <h2>CareBridge</h2>
+            <p class="proto__lead">The care concierge workspace from our model: the concierge's view of every patient, and a lookup where any office enters the patient ID and sees only what its job needs.</p>
+            <div class="btns"><a class="btn btn--solid" href="https://homehealth-three.vercel.app/" target="_blank" rel="noopener">Open CareBridge <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+            <small>homehealth-three.vercel.app · demo data only</small>
+          </div>
+          <div class="win" aria-hidden="true">
+            <div class="win__bar"><span class="dots"><i></i><i></i><i></i></span>CareBridge · care concierge workspace</div>
+            <div class="win__body shimmer">
+              <div class="win__search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Patient ID <span class="caret"></span></div>
+              <div class="win__row"><i></i><div style="flex:1"><b></b><em></em></div></div>
+              <div class="win__row"><i></i><div style="flex:1"><b style="width:44%"></b><em style="width:52%"></em></div></div>
+              <div class="win__row"><i></i><div style="flex:1"><b style="width:66%"></b><em style="width:30%"></em></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--alt" id="behind">
+    <div class="wrap">
+      <p class="eyebrow rv">Behind the scenes</p>
+      <h2 class="rv" style="--d:.06s">How it came together.</h2>
+      <p class="sub rv" style="--d:.12s">A quarter of interviews, working sessions and team calls.</p>
+      <div class="gal rv" style="--d:.16s">
+        <div class="gal__track" id="track">
+          <button class="shot" type="button" data-cap="Team 6 at work"><img src="assets/img/team.jpg" width="1800" height="1350" loading="lazy" alt="Team 6 around a classroom table with laptops, coffee and energy drinks, smiling at the camera"><span>Team 6 at work</span></button>
+          <button class="shot" type="button" data-cap="Study session"><img src="assets/img/study.jpg" width="900" height="1200" loading="lazy" alt="Teammates working on laptops at long tables in a busy study hall"><span>Study session</span></button>
+          <button class="shot" type="button" data-cap="Two thumbs up"><img src="assets/img/thumbs.jpg" width="900" height="1200" loading="lazy" alt="Two teammates at a table with laptops, giving a thumbs up"><span>Two thumbs up</span></button>
+          <button class="shot" type="button" data-cap="Heads down"><img src="assets/img/focus.jpg" width="900" height="1200" loading="lazy" alt="A teammate working on a laptop in a small room"><span>Heads down</span></button>
+          <button class="shot" type="button" data-cap="Working session"><img src="assets/img/session.jpg" width="900" height="1200" loading="lazy" alt="A teammate at a table with laptops during a working session"><span>Working session</span></button>
+          <button class="shot" type="button" data-cap="Team call, with a special guest"><img src="assets/img/call.jpg" width="1200" height="666" loading="lazy" alt="A teammate on a video call, holding her cat"><span>Team call, with a special guest</span></button>
+          <button class="shot" type="button" data-cap="UC Davis"><img src="assets/img/campus.jpg" width="900" height="1200" loading="lazy" alt="A UC Davis campus building on a sunny day, with a bike rider on the road"><span>UC Davis</span></button>
+          <button class="shot" type="button" data-cap="On campus"><img src="assets/img/walk.jpg" width="900" height="1200" loading="lazy" alt="Students walking on campus in the fall"><span>On campus</span></button>
+        </div>
+        <div class="gal__nav">
+          <button type="button" id="prev" aria-label="Previous photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button type="button" id="next" aria-label="Next photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="team">
+    <div class="wrap">
+      <p class="eyebrow rv">The team</p>
+      <h2 class="rv" style="--d:.06s">Team 6.</h2>
+      <figure class="group" id="group" style="margin-inline:0;margin-bottom:0">
+        <img src="assets/img/group_prof.jpg" width="1800" height="1126" loading="lazy" alt="Team 6 and Professor Cyrus Aram around a classroom table with laptops, most of them making peace signs">
+      </figure>
+      <p class="group__cap rv"><b>Team 6 with Professor Cyrus Aram.</b></p>
+      <ul class="names">
+        <li class="rv"><i aria-hidden="true">AW</i>Ashley Wong</li>
+        <li class="rv" style="--d:.05s"><i aria-hidden="true">EK</i>Evan Kim</li>
+        <li class="rv" style="--d:.1s"><i aria-hidden="true">GV</i>Gabriel Venezia</li>
+        <li class="rv" style="--d:.15s"><i aria-hidden="true">GB</i>Gavin Barnett</li>
+        <li class="rv" style="--d:.2s"><i aria-hidden="true">LL</i>LiTong Liu</li>
+        <li class="rv" style="--d:.25s"><i aria-hidden="true">OA</i>Omar Ansari</li>
+        <li class="rv" style="--d:.3s"><i aria-hidden="true">SS</i>Snigdha Singh</li>
+        <li class="rv" style="--d:.35s"><i aria-hidden="true">YW</i>Yi Wang</li>
+      </ul>
+      <p class="thanks rv">Thank you to Professor Cyrus Aram, Krishna and Daniel for a great quarter, and to everyone who took our interview calls.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot"><span>Lost in the Maze · Team 6 · MGT 120 · UC Davis · Fall 2026</span><a href="#top">Back to top</a></div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <img alt="" id="lbImg">
+  <p id="lbCap"></p>
+  <div class="lb__bar"><button type="button" id="lbPrev" aria-label="Previous photo">&lsaquo;</button><button type="button" id="lbClose">Close</button><button type="button" id="lbNext" aria-label="Next photo">&rsaquo;</button></div>
+</dialog>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* reveal on scroll */
+const io = new IntersectionObserver((es) => {
+  for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}, { threshold: .14, rootMargin: '0px 0px -6% 0px' });
+document.querySelectorAll('.rv, #group').forEach((el) => io.observe(el));
+/* soft light that follows the pointer on cards */
+if (!reduce && matchMedia('(pointer:fine)').matches) {
+  document.addEventListener('pointermove', (ev) => {
+    const c = ev.target.closest && ev.target.closest('.spot');
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--gx', (ev.clientX - r.left) + 'px');
+    c.style.setProperty('--gy', (ev.clientY - r.top) + 'px');
+  }, { passive: true });
+}
+
+/* count up */
+const counter = new IntersectionObserver((es) => {
+  for (const e of es) {
+    if (!e.isIntersecting) continue;
+    counter.unobserve(e.target);
+    const el = e.target, end = +el.dataset.count;
+    if (reduce) { el.textContent = end; continue; }
+    const t0 = performance.now(), dur = 1500 + Math.min(end, 200) * 4;
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / dur), v = 1 - Math.pow(1 - p, 4);
+      el.textContent = Math.round(end * v);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+}, { threshold: .6 });
+document.querySelectorAll('[data-count]').forEach((el) => counter.observe(el));
+
+/* nav, progress bar, trip line */
+const nav = document.querySelector('.nav'), bar = document.querySelector('.progress');
+const trip = document.getElementById('tripList'), fill = document.querySelector('.trip__fill'), stops = [...document.querySelectorAll('.stop')];
+let ticking = false;
+const onScroll = () => {
+  ticking = false;
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+  nav.classList.toggle('solid', y > 30);
+  const r = trip.getBoundingClientRect(), mid = innerHeight * .62;
+  const p = Math.max(0, Math.min(1, (mid - r.top) / r.height));
+  fill.style.height = (p * 100) + '%';
+  for (const s of stops) s.classList.toggle('lit', s.getBoundingClientRect().top + 28 < mid);
+};
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+addEventListener('resize', onScroll);
+onScroll();
+
+/* hero spotlight and maze tilt */
+const hero = document.querySelector('.hero'), mazeCard = document.querySelector('.maze');
+if (!reduce && matchMedia('(pointer:fine)').matches) {
+  hero.addEventListener('pointermove', (ev) => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+    hero.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+    const m = mazeCard.getBoundingClientRect();
+    const dx = (ev.clientX - (m.left + m.width / 2)) / m.width, dy = (ev.clientY - (m.top + m.height / 2)) / m.height;
+    mazeCard.style.transform = `perspective(1100px) rotateY(${dx * 7}deg) rotateX(${-dy * 7}deg)`;
+  });
+  hero.addEventListener('pointerleave', () => { mazeCard.style.transform = ''; });
+}
+
+/* the maze: carved once from a fixed seed, so it is the same maze every visit */
+const W = 13, H = 9, CS = 40, PAD = 22;
+const svg = document.getElementById('maze');
+const NS = 'http://www.w3.org/2000/svg';
+const mk = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+let seed = 606;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const id = (x, y) => y * W + x;
+const open = Array.from({ length: W * H }, () => new Set());
+const seen = new Uint8Array(W * H);
+const stack = [[0, H - 1]]; seen[id(0, H - 1)] = 1;
+while (stack.length) {
+  const [x, y] = stack[stack.length - 1];
+  const nb = [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < W && b < H && !seen[id(a, b)]);
+  if (!nb.length) { stack.pop(); continue; }
+  const [a, b] = nb[Math.floor(rnd() * nb.length)];
+  open[id(x, y)].add(id(a, b)); open[id(a, b)].add(id(x, y));
+  seen[id(a, b)] = 1; stack.push([a, b]);
+}
+const start = id(0, H - 1), goal = id(W - 1, 0);
+const prev = new Int32Array(W * H).fill(-1); const q = [start]; prev[start] = start;
+while (q.length) { const c = q.shift(); if (c === goal) break; for (const n of open[c]) if (prev[n] < 0) { prev[n] = c; q.push(n); } }
+const path = []; for (let c = goal; c !== start; c = prev[c]) path.push(c); path.push(start); path.reverse();
+const onPath = new Set(path);
+const vbW = W * CS + PAD * 2, vbH = H * CS + PAD * 2;
+svg.setAttribute('viewBox', `0 0 ${vbW} ${vbH}`);
+const walls = mk('g', {});
+const X = (x) => PAD + x * CS, Y = (y) => PAD + y * CS;
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+  const c = id(x, y);
+  if (y === 0 || !open[c].has(id(x, y - 1))) walls.append(mk('line', { class: 'wall', x1: X(x), y1: Y(y), x2: X(x + 1), y2: Y(y) }));
+  if (x === 0 || !open[c].has(id(x - 1, y))) if (!(x === 0 && y === H - 1)) walls.append(mk('line', { class: 'wall', x1: X(x), y1: Y(y), x2: X(x), y2: Y(y + 1) }));
+  if (x === W - 1 && y !== 0) walls.append(mk('line', { class: 'wall', x1: X(x + 1), y1: Y(y), x2: X(x + 1), y2: Y(y + 1) }));
+  if (y === H - 1) walls.append(mk('line', { class: 'wall', x1: X(x), y1: Y(y + 1), x2: X(x + 1), y2: Y(y + 1) }));
+}
+svg.append(walls);
+const cx = (c) => PAD + (c % W) * CS + CS / 2, cy = (c) => PAD + Math.floor(c / W) * CS + CS / 2;
+const d = path.map((c, i) => `${i ? 'L' : 'M'}${cx(c)} ${cy(c)}`).join(' ');
+const trail = mk('path', { class: 'trail', d: `M${PAD - 18} ${cy(start)} L` + d.slice(1) + ` L${vbW - PAD + 18} ${cy(goal)}` });
+svg.append(trail);
+/* 9 dead ends off the lit path, one per office */
+const offices = ['Hospital', 'Family doctor', 'Pharmacy', 'Home health agency', 'Therapists', 'Equipment vendor', 'Health plan', 'County caregiver program', "His wife's phone notes"];
+const dead = [];
+for (let c = 0; c < W * H; c++) if (open[c].size === 1 && !onPath.has(c) && c !== start && c !== goal) dead.push(c);
+dead.sort((a, b) => (a % W) - (b % W) || Math.floor(a / W) - Math.floor(b / W));
+const pick = [];
+if (dead.length) for (let i = 0; i < 9; i++) { const c = dead[Math.floor((i + .5) * dead.length / 9) % dead.length]; if (!pick.includes(c)) pick.push(c); }
+pick.forEach((c, i) => {
+  const g = mk('g', { class: 'dead', tabindex: '0', role: 'img', 'aria-label': offices[i] });
+  g.append(mk('circle', { class: 'pulse', cx: cx(c), cy: cy(c), r: 7, style: `animation-delay:${(i * .27).toFixed(2)}s` }));
+  g.append(mk('circle', { cx: cx(c), cy: cy(c), r: 6.5 }));
+  const right = (c % W) < W / 2;
+  const t = mk('text', { x: cx(c) + (right ? 14 : -14), y: cy(c) + 5, 'text-anchor': right ? 'start' : 'end' });
+  t.textContent = offices[i];
+  g.append(t);
+  g.addEventListener('click', () => g.classList.toggle('on'));
+  svg.append(g);
+});
+const tag = (x, y, txt, anchor) => { const t = mk('text', { class: 'tag', x, y, fill: '#2DD4BF', 'text-anchor': anchor }); t.textContent = txt; svg.append(t); };
+tag(PAD, vbH - 4, 'HOSPITAL', 'start');
+tag(vbW - PAD, 14, 'HOME', 'end');
+const john = mk('circle', { class: 'john', r: 7.5, cx: PAD - 18, cy: cy(start) });
+svg.append(john);
+const L = trail.getTotalLength();
+trail.style.strokeDasharray = L;
+trail.style.strokeDashoffset = reduce ? 0 : L;
+if (!reduce) {
+  const T = 5200, HOLD = 2200;
+  let t0 = null;
+  const loop = (t) => {
+    if (t0 === null) t0 = t;
+    const k = ((t - t0) % (T + HOLD)) / T, p = Math.min(1, k), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    trail.style.strokeDashoffset = L * (1 - e);
+    const pt = trail.getPointAtLength(L * e);
+    john.setAttribute('cx', pt.x); john.setAttribute('cy', pt.y);
+    requestAnimationFrame(loop);
+  };
+  const mazeIO = new IntersectionObserver((es) => { if (es[0].isIntersecting) { mazeIO.disconnect(); requestAnimationFrame(loop); } });
+  mazeIO.observe(svg);
+} else {
+  const pt = trail.getPointAtLength(L); john.setAttribute('cx', pt.x); john.setAttribute('cy', pt.y);
+}
+
+/* spokes in the model: records flow in (teal) and back out (blue) */
+const spokes = document.getElementById('spokes');
+for (let i = 0; i < 8; i++) {
+  const a = i * Math.PI / 4, R = 222, x = Math.cos(a) * R, y = Math.sin(a) * R, x0 = Math.cos(a) * 112, y0 = Math.sin(a) * 112;
+  spokes.append(mk('line', { class: 'spoke', x1: x, y1: y, x2: x0, y2: y0 }));
+  spokes.append(mk('line', { class: 'flow-in', x1: x, y1: y, x2: x0, y2: y0, style: `animation-delay:${-i * .2}s` }));
+  spokes.append(mk('line', { class: 'flow-out', x1: x0, y1: y0, x2: x, y2: y, style: `animation-delay:${-i * .2}s` }));
+}
+
+/* gallery and photo viewer */
+const track = document.getElementById('track'), shots = [...track.querySelectorAll('.shot')];
+const by = (dir) => track.scrollBy({ left: dir * Math.max(280, track.clientWidth * .8), behavior: reduce ? 'auto' : 'smooth' });
+document.getElementById('prev').addEventListener('click', () => by(-1));
+document.getElementById('next').addEventListener('click', () => by(1));
+track.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowRight') { ev.preventDefault(); by(1); } if (ev.key === 'ArrowLeft') { ev.preventDefault(); by(-1); } });
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+let cur = 0;
+const show = (i) => { cur = (i + shots.length) % shots.length; const im = shots[cur].querySelector('img'); lbImg.src = im.src; lbImg.alt = im.alt; lbCap.textContent = shots[cur].dataset.cap; };
+shots.forEach((s, i) => s.addEventListener('click', () => { show(i); if (lb.showModal) lb.showModal(); else lb.setAttribute('open', ''); }));
+document.getElementById('lbPrev').addEventListener('click', () => show(cur - 1));
+document.getElementById('lbNext').addEventListener('click', () => show(cur + 1));
+document.getElementById('lbClose').addEventListener('click', () => lb.close ? lb.close() : lb.removeAttribute('open'));
+lb.addEventListener('click', (ev) => { if (ev.target === lb) lb.close(); });
+lb.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowRight') show(cur + 1); if (ev.key === 'ArrowLeft') show(cur - 1); });
+}
+</script>
+</body>
+</html>
